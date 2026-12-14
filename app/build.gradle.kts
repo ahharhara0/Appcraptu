@@ -34,7 +34,7 @@ android {
     }
     create("debugConfig") {
       val defaultKeystore = file("${rootDir}/debug.keystore")
-      storeFile = if (defaultKeystore.exists()) defaultKeystore else file(android.getDefaultProguardFile("proguard-android-optimize.txt").absolutePath)
+      storeFile = if (defaultKeystore.exists()) defaultKeystore else file(System.getProperty("user.home") + "/.android/debug.keystore")
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
